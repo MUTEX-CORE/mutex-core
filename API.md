@@ -1,21 +1,21 @@
-# async-mutex API Reference
+# mutex-core API Reference
 
-A concise reference for the async-mutex library, which provides synchronization primitives for asynchronous JavaScript/TypeScript operations.
+A concise reference for the mutex-core library, which provides synchronization primitives for asynchronous JavaScript/TypeScript operations.
 
 ## Installation
 
 ```bash
-npm install async-mutex
+npm install mutex-core
 ```
 
 ## Importing
 
 ```javascript
 // CommonJS
-const { Mutex, Semaphore, withTimeout, tryAcquire } = require('async-mutex');
+const { Mutex, Semaphore, withTimeout, tryAcquire } = require('mutex-core');
 
 // ES6
-import { Mutex, Semaphore, withTimeout, tryAcquire } from 'async-mutex';
+import { Mutex, Semaphore, withTimeout, tryAcquire } from 'mutex-core';
 
 // TypeScript
 import { 
@@ -23,7 +23,7 @@ import {
   Semaphore, SemaphoreInterface, 
   withTimeout, tryAcquire,
   E_TIMEOUT, E_ALREADY_LOCKED, E_CANCELED 
-} from 'async-mutex';
+} from 'mutex-core';
 ```
 
 ## Mutex
