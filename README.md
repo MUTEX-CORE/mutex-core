@@ -83,6 +83,18 @@ async function writeConfig(next: Config) {
 
 `runExclusive` waits until the mutex is free, runs the callback, then releases the lock — including when the callback throws or rejects.
 
+The same flow works without async/await, using the returned promise:
+
+```javascript
+function writeConfig(next) {
+    return mutex.runExclusive(function () {
+        return persist(next).then(function () {
+            cache = next;
+        });
+    });
+}
+```
+
 ---
 
 ## Mutex
