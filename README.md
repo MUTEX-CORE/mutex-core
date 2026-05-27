@@ -173,6 +173,15 @@ try {
 
 `cancel()` rejects every **pending** `acquire` / `runExclusive` with `E_CANCELED` (or the custom constructor error). The current holder is not revoked, so the mutex may still be locked after `cancel()`.
 
+To choose the rejection value, pass an error into the constructor. Every later `cancel()` uses that same object:
+
+```typescript
+const canceled = new Error('shutdown');
+const mutex = new Mutex(canceled);
+
+mutex.cancel(); // pending waiters reject with `canceled`
+```
+
 ---
 
 ## Semaphore
