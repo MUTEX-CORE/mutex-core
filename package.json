@@ -1,19 +1,62 @@
 {
-  "name": "async-mutex",
+  "name": "mutex-kit",
   "version": "0.5.0",
-  "description": "A mutex for guarding async workflows",
+  "description": "Mutex and semaphore primitives for synchronizing asynchronous JavaScript and TypeScript workflows",
+  "author": "Robert Leonard <robertleonard14@proton.me> (https://github.com/MUTEX-KIT)",
+  "license": "MIT",
+  "homepage": "https://github.com/MUTEX-KIT/mutex-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MUTEX-KIT/mutex-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MUTEX-KIT/mutex-kit/issues",
+    "email": "robertleonard14@proton.me"
+  },
+  "keywords": [
+    "mutex",
+    "semaphore",
+    "lock",
+    "async",
+    "await",
+    "promise",
+    "synchronization",
+    "concurrency",
+    "critical-section",
+    "exclusive",
+    "queue",
+    "throttle",
+    "priority",
+    "timeout",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=12.16"
+  },
+  "sideEffects": false,
+  "main": "lib/index.js",
+  "module": "es6/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./index.mjs",
+      "require": "./lib/index.js",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "es6",
+    "index.mjs"
+  ],
   "scripts": {
     "lint": "eslint src/**/*.ts test/**/*.ts",
     "build": "tsc && tsc -p tsconfig.es6.json && tsc -p tsconfig.mjs.json && rollup -o index.mjs mjs/index.js",
     "prepublishOnly": "yarn test && yarn build",
     "test": "yarn lint && nyc --reporter=text --reporter=html --reporter=lcov mocha test/*.ts",
     "coveralls": "cat ./coverage/lcov.info | coveralls"
-  },
-  "author": "Christian Speckner <cnspeckn@googlemail.com> (https://github.com/DirtyHairy/)",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/DirtyHairy/async-mutex"
   },
   "prettier": {
     "printWidth": 120,
@@ -44,15 +87,9 @@
       "no-async-promise-executor": "off"
     }
   },
-  "keywords": [
-    "mutex",
-    "async"
-  ],
-  "files": [
-    "lib",
-    "es6",
-    "index.mjs"
-  ],
+  "dependencies": {
+    "tslib": "^2.4.0"
+  },
   "devDependencies": {
     "@sinonjs/fake-timers": "^11.2.2",
     "@types/mocha": "^10.0.6",
@@ -70,20 +107,5 @@
     "rollup": "^4.12.1",
     "ts-node": "^10.9.1",
     "typescript": "^5.4.2"
-  },
-  "main": "lib/index.js",
-  "module": "es6/index.js",
-  "types": "lib/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./lib/index.d.ts",
-      "import": "./index.mjs",
-      "require": "./lib/index.js",
-      "default": "./lib/index.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "dependencies": {
-    "tslib": "^2.4.0"
   }
 }
