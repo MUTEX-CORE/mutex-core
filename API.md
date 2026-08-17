@@ -55,7 +55,7 @@ try {
 } finally {
   release();
 }
-
+ 
 // Promise style
 mutex
   .acquire()
