@@ -1,6 +1,6 @@
 {
   "name": "mutex-core",
-  "version": "0.5.0",
+  "version": "2.1.2",
   "description": "Mutex and semaphore primitives for synchronizing asynchronous JavaScript and TypeScript workflows",
   "author": "Robert Leonard <robertleonard14@proton.me> (https://github.com/MUTEX-CORE)",
   "license": "MIT",
@@ -15,6 +15,7 @@
   },
   "keywords": [
     "mutex",
+    "mutex-core",
     "semaphore",
     "lock",
     "async",
