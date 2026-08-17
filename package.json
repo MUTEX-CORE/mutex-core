@@ -1,16 +1,16 @@
 {
-  "name": "mutex-kit",
+  "name": "mutex-core",
   "version": "0.5.0",
   "description": "Mutex and semaphore primitives for synchronizing asynchronous JavaScript and TypeScript workflows",
-  "author": "Robert Leonard <robertleonard14@proton.me> (https://github.com/MUTEX-KIT)",
+  "author": "Robert Leonard <robertleonard14@proton.me> (https://github.com/MUTEX-CORE)",
   "license": "MIT",
-  "homepage": "https://github.com/MUTEX-KIT/mutex-kit#readme",
+  "homepage": "https://github.com/MUTEX-CORE/mutex-core#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MUTEX-KIT/mutex-kit.git"
+    "url": "git+https://github.com/MUTEX-CORE/mutex-core.git"
   },
   "bugs": {
-    "url": "https://github.com/MUTEX-KIT/mutex-kit/issues",
+    "url": "https://github.com/MUTEX-CORE/mutex-core/issues",
     "email": "robertleonard14@proton.me"
   },
   "keywords": [

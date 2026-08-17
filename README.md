@@ -1,13 +1,13 @@
-# mutex-kit
+# mutex-core
 
 Mutex and semaphore primitives for asynchronous JavaScript and TypeScript.
 
-[![CI](https://github.com/MUTEX-KIT/mutex-kit/actions/workflows/build_and_test.yaml/badge.svg)](https://github.com/MUTEX-KIT/mutex-kit/actions/workflows/build_and_test.yaml)
-[![npm](https://img.shields.io/npm/v/mutex-kit.svg)](https://www.npmjs.com/package/mutex-kit)
+[![CI](https://github.com/MUTEX-CORE/mutex-core/actions/workflows/build_and_test.yaml/badge.svg)](https://github.com/MUTEX-CORE/mutex-core/actions/workflows/build_and_test.yaml)
+[![npm](https://img.shields.io/npm/v/mutex-core.svg)](https://www.npmjs.com/package/mutex-core)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-ready-3178c6.svg)](https://www.typescriptlang.org/)
 
-JavaScript is single-threaded, but `await` still interleaves work. Two callers can enter the same critical section between ticks of the event loop — for example while talking to a worker, writing a shared cache, or draining a connection. **mutex-kit** applies classic lock and semaphore semantics to that async model: acquire a lock, run exclusive work, release it so the next waiter can proceed.
+JavaScript is single-threaded, but `await` still interleaves work. Two callers can enter the same critical section between ticks of the event loop — for example while talking to a worker, writing a shared cache, or draining a connection. **mutex-core** applies classic lock and semaphore semantics to that async model: acquire a lock, run exclusive work, release it so the next waiter can proceed.
 
 ## Features
 
@@ -25,15 +25,15 @@ Works in any environment that supports ES5, ES6 promises, and `Array.isArray`. O
 ## Install
 
 ```bash
-npm install mutex-kit
+npm install mutex-core
 ```
 
 ```bash
-yarn add mutex-kit
+yarn add mutex-core
 ```
 
 ```bash
-pnpm add mutex-kit
+pnpm add mutex-core
 ```
 
 ## Import
@@ -41,13 +41,13 @@ pnpm add mutex-kit
 **CommonJS**
 
 ```javascript
-const { Mutex, Semaphore, withTimeout, tryAcquire } = require('mutex-kit');
+const { Mutex, Semaphore, withTimeout, tryAcquire } = require('mutex-core');
 ```
 
 **ES modules**
 
 ```javascript
-import { Mutex, Semaphore, withTimeout, tryAcquire } from 'mutex-kit';
+import { Mutex, Semaphore, withTimeout, tryAcquire } from 'mutex-core';
 ```
 
 **TypeScript**
@@ -63,13 +63,13 @@ import {
     E_CANCELED,
     E_TIMEOUT,
     E_ALREADY_LOCKED,
-} from 'mutex-kit';
+} from 'mutex-core';
 ```
 
 ## Quick start
 
 ```typescript
-import { Mutex } from 'mutex-kit';
+import { Mutex } from 'mutex-core';
 
 const mutex = new Mutex();
 
@@ -156,7 +156,7 @@ await mutex.waitForUnlock(); // resolves when the mutex can be acquired
 ### Cancel pending waiters
 
 ```typescript
-import { E_CANCELED } from 'mutex-kit';
+import { E_CANCELED } from 'mutex-core';
 
 mutex.cancel();
 
@@ -252,7 +252,7 @@ semaphore.setValue(3);  // set the count; pending waiters are scheduled if possi
 ### Cancel pending waiters
 
 ```typescript
-import { E_CANCELED } from 'mutex-kit';
+import { E_CANCELED } from 'mutex-core';
 
 semaphore.cancel();
 
@@ -285,7 +285,7 @@ Resolves when an `acquire` with the same `weight` and `priority` could succeed. 
 Wrap a mutex or semaphore with `withTimeout` to bound how long `acquire` and `runExclusive` wait.
 
 ```typescript
-import { Mutex, Semaphore, withTimeout, E_TIMEOUT } from 'mutex-kit';
+import { Mutex, Semaphore, withTimeout, E_TIMEOUT } from 'mutex-core';
 
 const mutex = withTimeout(new Mutex(), 100);
 const semaphore = withTimeout(new Semaphore(5), 100);
@@ -306,7 +306,7 @@ const mutex = withTimeout(new Mutex(), 100, new Error('lock timed out'));
 `tryAcquire` fails immediately instead of waiting when the lock is already held.
 
 ```typescript
-import { tryAcquire, E_ALREADY_LOCKED } from 'mutex-kit';
+import { tryAcquire, E_ALREADY_LOCKED } from 'mutex-core';
 
 try {
     await tryAcquire(mutex).runExclusive(async () => {
