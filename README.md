@@ -190,6 +190,8 @@ const semaphore = new Semaphore(4, new Error('lock canceled'));
 
 `initialValue` is the starting count. The optional second argument is the cancellation error (default `E_CANCELED`).
 
+The count may be negative. A negative value means every `acquire` waits until `release` (or `setValue`) brings the count back up to the requested weight. This is useful when you want to block the first N callers until a later setup step runs `release`.
+
 ### Exclusive execution
 
 ```typescript
