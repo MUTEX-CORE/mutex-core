@@ -153,6 +153,8 @@ await mutex.waitForUnlock(); // resolves when the mutex can be acquired
 
 `waitForUnlock` does not lock the mutex. After an async gap, another caller may still have taken the lock. An optional `priority` is supported.
 
+Do not mix `acquire()` and `waitForUnlock()` on the same locked mutex from one task. `acquire` queues a waiter, while `waitForUnlock` waits until that waiter could run — the two calls can deadlock each other. Wait first, then acquire, or use `runExclusive` instead.
+
 ### Cancel pending waiters
 
 ```typescript
